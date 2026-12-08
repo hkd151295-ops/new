@@ -6,8 +6,8 @@
  */
 export const DEFAULT_CONFIG = {
   // 1. Supabase connection (optional here if set in Vercel Environment Variables)
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://bpbqjvoylvteotlacdah.supabase.co",
+  supabaseAnonKey: "sb_publishable_LjfaNIfKlifprEnS014hew_AMfrYMPj",
 
   // 2. Page Meta & Branding
   pageTitle: "Lễ Thành Hôn: Kim Đồng - Hải Yến",
