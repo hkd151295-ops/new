@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Lễ Thành Hôn: Kim Đồng - Hải Yến</title>
+  <meta name="description" content="Thiệp cưới online — Trân trọng kính mời bạn đến chung vui trong ngày trọng đại của chúng mình." />
+  <meta property="og:title" content="Lễ Thành Hôn: Kim Đồng - Hải Yến" />
+  <meta property="og:description" content="Thiệp mời tiệc cưới & Lễ Thành Hôn — 20.12.2026" />
+  <meta property="og:image" content="assets/photos/photo-01-hero.jpg" />
+  <link rel="icon" href="assets/icons/logo-symbol.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="feedLayout_feed">
+    <!-- Left Info Sidebar (Desktop >= 1360px) -->
+    <aside class="feedLayout_side">
+      <a class="feedLayout_brand" href="index.html">
+        <img src="assets/icons/logo-symbol.svg" alt="logo" />
+        <span id="shell-brand-name">Wedding Invitation</span>
+      </a>
+
+      <div class="feedLayout_info">
+        <img id="shell-info-cover" class="feedLayout_infoCover" src="assets/photos/photo-01-hero.jpg" alt="Wedding Cover" />
+        <h1 id="shell-info-title" class="feedLayout_infoTitle">Lễ Thành Hôn: Kim Đồng - Hải Yến</h1>
+        <p id="shell-info-desc" class="feedLayout_infoDesc">
+          Trân trọng kính mời bạn đến chung vui trong ngày trọng đại của chúng mình.
+        </p>
+      </div>
+
+      <div class="feedLayout_promo">
+        <strong>Tùy biến thiệp của bạn</strong>
+        <p>Thay đổi tên cô dâu chú rể, ảnh cưới, lịch cưới, lời chúc và mã QR ngân hàng dễ dàng.</p>
+        <a class="feedLayout_promoCta" href="admin.html">Mở trang quản trị</a>
+      </div>
+
+      <p class="feedLayout_sideFoot">Chạy miễn phí trên GitHub + Supabase + Vercel</p>
+    </aside>
+
+    <!-- Center Stage -->
+    <main class="feedLayout_stage">
+      <div class="feedLayout_cardRow">
+        <!-- Mobile Card Shell (414px design width) -->
+        <div class="feedLayout_card">
+          <div id="app-view-index">
+            <!-- Music Toggle -->
+            <div id="audio-control-wrapper" title="Bật / Tắt nhạc nền">
+              <div class="audio-toggle">
+                <img src="assets/icons/audio-disc.png" alt="music icon" class="music-icon" />
+                <div class="icon-cancel" style="display:block;">
+                  <div class="icon-line"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gift Celebration Toast -->
+            <div id="gift-celebration-banner" class="gift-celebration-banner" aria-live="polite">
+              <img src="assets/gifts/biubiu.png" alt="gift" />
+              <span></span>
+            </div>
+
+            <!-- Scrollable Invitation Canvas -->
+            <div id="card-scroll-area" class="card-scroll-area">
+              <img id="auto-scroll-play" class="styles_playButton is-hidden" src="assets/icons/play-icon.png" alt="play icon" title="Tiếp tục cuộn tự động" />
+              <div class="canvas-scale-shell">
+                <div id="root-page-container"></div>
+                <section id="album-gallery-section" class="album-gallery-section" style="display:none;"></section>
+              </div>
+            </div>
+
+            <!-- Floating Wishes Bubbles -->
+            <div id="blessing-box" aria-hidden="true">
+              <div class="blessing-offset">
+                <div id="blessing-track" class="blessing-track"></div>
+              </div>
+            </div>
+
+            <!-- Mobile Bottom Floating Toolbar -->
+            <div id="cinelove-toolbar">
+              <div class="toolbar">
+                <button type="button" class="message-box-button" data-open-wish>
+                  <span>Gửi lời chúc</span>
+                  <img src="assets/icons/message.png" alt="wish" />
+                </button>
+                <div class="toolbar-right">
+                  <button type="button" class="toolbar-qr-pill" data-open-qr>Mã QR</button>
+                  <button type="button" id="cinelove-gift-button" class="toolbar-icon-btn" data-open-gift aria-label="Quà mừng"></button>
+                  <button type="button" id="cinelove-like-button" class="toolbar-icon-btn" aria-label="Thả tim">
+                    <span id="cinelove-like-count">4</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Watermark -->
+            <div class="watermark">
+              <div class="watermark-content">
+                <a id="watermark-link" class="watermark-link" href="admin.html">Made with Love</a>
+              </div>
+            </div>
+
+            <!-- Modal Backdrop & Bottom Sheets (Scoped inside 414px card just like original) -->
+            <div id="popup-backdrop" class="popup-backdrop"></div>
+
+            <!-- Modal: Lời chúc -->
+            <div id="modal-wish" class="popup-wrapper" role="dialog" aria-modal="true" aria-label="Gửi lời chúc">
+              <div class="bar-messwin">
+                <img alt="message heart" class="danmu-logo" src="assets/icons/message-heart.png" />
+                <button type="button" class="icon-guanbi" data-close-modal aria-label="Đóng">×</button>
+                <div class="bar-m-tit">Lời chúc</div>
+                <div class="bar-m-cont">
+                  <div class="bar-m-info">
+                    <input id="wish-sender-input" maxlength="60" placeholder="Tên của bạn" class="bar-m-com bar-m-name" type="text" />
+                  </div>
+                  <div class="bar-m-info">
+                    <textarea id="wish-content-input" maxlength="500" placeholder="Lời chúc của bạn" class="bar-m-com bar-m-mess"></textarea>
+                  </div>
+                </div>
+                <button id="wish-submit-btn" type="button" class="cinelove-btn" style="margin-top: 22px; width: 86%;">
+                  Gửi Lời Chúc
+                </button>
+              </div>
+            </div>
+
+            <!-- Modal: Quà mừng -->
+            <div id="modal-gift" class="popup-wrapper" role="dialog" aria-modal="true" aria-label="Tặng quà mừng">
+              <div class="bar-gift-new">
+                <div class="gift-header">
+                  <div class="gift-header-title">Tặng Quà</div>
+                  <img class="gift-header-arrow" src="assets/icons/bottom-arrow.png" alt="arrow" data-close-modal style="cursor:pointer;" />
+                </div>
+                <div class="bar-gift-list">
+                  <ul id="gift-ul" class="gift-ul"></ul>
+                </div>
+                <div class="gift-footer">
+                  <p id="gift-modal-tip" class="give-tip">Hãy để những món quà xinh đẹp này mang niềm vui bất ngờ đến với cô dâu chú rể nha</p>
+                  <div class="give-username">
+                    <input id="gift-sender-input" type="text" maxlength="60" placeholder="Tên của bạn" />
+                    <button id="gift-submit-btn" type="button" class="cinelove-btn">Gửi</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal: Mã QR -->
+            <div id="modal-qr" class="popup-wrapper" role="dialog" aria-modal="true" aria-label="Mã QR Mừng Cưới">
+              <div class="bar-qrwin">
+                <button type="button" class="qr-close-btn" data-close-modal aria-label="Đóng">×</button>
+                <h3 class="qr-modal-title">Mừng Cưới Online</h3>
+                <p class="qr-modal-sub">Quét mã QR hoặc sao chép số tài khoản bên dưới</p>
+                <div id="qr-accounts-grid" class="qr-accounts-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Vertical Action Rail (Tablet & Desktop) -->
+        <div class="feedLayout_rail">
+          <img id="rail-avatar" class="feedLayout_railAvatar" src="assets/photos/photo-01-hero.jpg" alt="Couple Avatar" />
+
+          <button type="button" class="feedLayout_railAction" data-open-wish aria-label="Lời chúc">
+            <span class="feedLayout_railIcon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+            <span id="rail-wish-count" class="feedLayout_railLabel">3</span>
+          </button>
+
+          <button type="button" class="feedLayout_railAction" data-open-gift aria-label="Quà mừng">
+            <span class="feedLayout_railIcon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"/>
+                <rect x="2" y="7" width="20" height="5"/>
+                <line x1="12" y1="22" x2="12" y2="7"/>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+              </svg>
+            </span>
+            <span class="feedLayout_railLabel">Quà mừng</span>
+          </button>
+
+          <button type="button" class="feedLayout_railAction" data-share-link aria-label="Chia sẻ">
+            <span class="feedLayout_railIcon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                <polyline points="16 6 12 2 8 6"/>
+                <line x1="12" y1="2" x2="12" y2="15"/>
+              </svg>
+            </span>
+            <span class="feedLayout_railLabel">Chia sẻ</span>
+          </button>
+
+          <button type="button" class="feedLayout_railAction" data-open-qr aria-label="Mã QR">
+            <span class="feedLayout_railIcon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/>
+                <path d="M21 14h-3v3m0 4h3v-3m-7 3h3"/>
+              </svg>
+            </span>
+            <span class="feedLayout_railLabel">Mã QR</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scroll Up / Down Buttons -->
+      <div class="feedLayout_nav">
+        <button id="nav-scroll-up" type="button" class="feedLayout_navBtn" aria-label="Cuộn thiệp lên">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+        </button>
+        <button id="nav-scroll-down" type="button" class="feedLayout_navBtn" aria-label="Cuộn thiệp xuống">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- Right Panel (Desktop >= 1024px) -->
+    <aside class="feedLayout_panel">
+      <div class="feedLayout_tabs" role="tablist">
+        <button id="tab-wishes" type="button" class="feedLayout_tab" role="tab" aria-selected="true">Lời chúc</button>
+        <button id="tab-phone" type="button" class="feedLayout_tab" role="tab" aria-selected="false">Mở trên điện thoại</button>
+      </div>
+
+      <div id="panel-body-wishes" class="feedLayout_panelBody">
+        <p id="panel-wish-count" class="feedLayout_count">3 lời chúc</p>
+        <ul id="panel-wishes-list" class="feedLayout_wishes"></ul>
+      </div>
+
+      <div id="panel-body-phone" class="feedLayout_panelBody feedLayout_phone" style="display:none;">
+        <div class="feedLayout_qr">
+          <img id="panel-phone-qr" src="" alt="QR mở thiệp" width="180" height="180" />
+        </div>
+        <h3 class="feedLayout_phoneTitle">Quét mã mở trên điện thoại</h3>
+        <p class="feedLayout_phoneText">Dùng camera điện thoại quét mã QR để xem toàn màn hình và nghe nhạc mượt mà hơn.</p>
+        <button type="button" class="feedLayout_copyBtn" data-share-link>Sao chép đường dẫn</button>
+      </div>
+
+      <div id="panel-composer" class="feedLayout_composer">
+        <button type="button" class="feedLayout_composerInput" data-open-wish>Gửi lời chúc của bạn...</button>
+        <button type="button" class="feedLayout_composerSend" data-open-wish aria-label="Gửi lời chúc">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="photo-lightbox" class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh cưới" style="display:none;">
+    <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Đóng">×</button>
+    <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-prev" aria-label="Ảnh trước">‹</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Ảnh cưới" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+    <button id="lightbox-next" type="button" class="lightbox-nav lightbox-next" aria-label="Ảnh tiếp">›</button>
+  </div>
+
+  <div id="global-toast" class="global-toast" role="status" aria-live="polite"></div>
+  <audio id="bg-audio" loop preload="auto"></audio>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

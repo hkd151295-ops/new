@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'Quicksand';
+  src: url('../assets/fonts/quicksand/quicksand.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Scarlet Bradley.regular';
+  src: url('../assets/fonts/scarlet-bradleyregular/scarlet-bradleyregular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'scarlet-bradley.regular';
+  src: url('../assets/fonts/scarlet-bradleyregular/scarlet-bradleyregular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BucThu';
+  src: url('../assets/fonts/bucthu/bucthu.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HoaTay1';
+  src: url('../assets/fonts/hoatay1/hoatay1.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('../assets/fonts/roboto/roboto.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Chillatos';
+  src: url('../assets/fonts/chillatos/chillatos.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aquarelle';
+  src: url('../assets/fonts/aquarelle/aquarelle.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
