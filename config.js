@@ -21,13 +21,15 @@ export const DEFAULT_CONFIG = {
     name: "Kim Đồng",
     father: "Ông : Hoàng Văn Thực",
     mother: "Bà : Hoàng Thị Cẩm",
-    address: "Bản Vẽ - Khuôn Lùng - Tuyên Quang"
+    address: "Bản Vẽ - Khuôn Lùng - Tuyên Quang",
+    mapUrl: ""
   },
   bride: {
     name: "Hải Yến",
     father: "Ông : Phan Thế Đông",
     mother: "Bà : Trần Thị Bướm",
-    address: "Tam Đồng - Lập Thạch - Phú Thọ"
+    address: "Tam Đồng - Lập Thạch - Phú Thọ",
+    mapUrl: ""
   },
 
   // 4. Ceremony & Party Dates
@@ -51,6 +53,7 @@ export const DEFAULT_CONFIG = {
     venuePrefix: "Tại",
     venueName: "Tư Gia Nhà Trai",
     venueAddress: "Bản Vẽ - Khuôn Lùng - Tuyên Quang",
+    mapUrl: "",
     countdownTargetIso: "2026-12-20T10:30:00+07:00"
   },
   groomParty: {

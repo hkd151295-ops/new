@@ -154,17 +154,12 @@
         <div class="stat-label">Tổng lời chúc</div>
         <div id="stat-wishes" class="stat-val">0</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Quà mừng đã nhận</div>
-        <div id="stat-gifts" class="stat-val">0</div>
-      </div>
     </div>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="rsvps">Khách mời RSVP</button>
       <button class="tab-btn" data-tab="wishes">Lời chúc</button>
-      <button class="tab-btn" data-tab="gifts">Quà mừng</button>
-      <button class="tab-btn" data-tab="customize">Tùy biến nội dung &amp; QR</button>
+      <button class="tab-btn" data-tab="customize">Tùy biến nội dung, Bản đồ &amp; QR</button>
       <button class="tab-btn" data-tab="photos">Thay ảnh &amp; Nhạc</button>
       <button class="tab-btn" data-tab="security">Đổi mật mã</button>
     </div>
@@ -209,24 +204,6 @@
       </div>
     </section>
 
-    <!-- Tab: Gifts -->
-    <section id="tab-gifts" class="panel" style="display:none;">
-      <h2>Quà mừng đã nhận</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Người tặng</th>
-              <th>Món quà</th>
-              <th>Giá trị</th>
-              <th>Ngày tặng</th>
-            </tr>
-          </thead>
-          <tbody id="gifts-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
     <!-- Tab: Customize -->
     <section id="tab-customize" class="panel" style="display:none;">
       <h2>Chỉnh sửa thông tin đám cưới</h2>
@@ -252,6 +229,14 @@
         <div class="field"><label>Năm lịch</label><input id="cfg-cal-year" type="number" /></div>
         <div class="field"><label>Tháng lịch (1-12)</label><input id="cfg-cal-month" type="number" min="1" max="12" /></div>
         <div class="field"><label>Ngày đánh dấu tim (phân cách dấu phẩy)</label><input id="cfg-cal-days" type="text" placeholder="19, 20" /></div>
+      </div>
+
+      <h3 style="margin:24px 0 6px;font-size:15px;">Link Google Maps địa điểm</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13px;">Dán link chia sẻ từ Google Maps (VD: <code>https://maps.app.goo.gl/...</code>) để khách bấm vào địa chỉ hoặc nút <strong>Bản đồ</strong> mở chỉ đường ngay. Nếu để trống sẽ tự tìm theo địa chỉ chữ.</p>
+      <div class="form-grid">
+        <div class="field"><label>Link Google Maps Địa điểm tổ chức (Lễ Thành Hôn)</label><input id="cfg-inv-mapUrl" type="url" placeholder="https://maps.app.goo.gl/..." /></div>
+        <div class="field"><label>Link Google Maps Nhà Trai</label><input id="cfg-groom-mapUrl" type="url" placeholder="https://maps.app.goo.gl/..." /></div>
+        <div class="field"><label>Link Google Maps Nhà Gái</label><input id="cfg-bride-mapUrl" type="url" placeholder="https://maps.app.goo.gl/..." /></div>
       </div>
 
       <h3 style="margin:24px 0 12px;font-size:15px;">Thông tin Mừng cưới VietQR</h3>

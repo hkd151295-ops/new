@@ -66,12 +66,6 @@
               </div>
             </div>
 
-            <!-- Gift Celebration Toast -->
-            <div id="gift-celebration-banner" class="gift-celebration-banner" aria-live="polite">
-              <img src="assets/gifts/biubiu.png" alt="gift" />
-              <span></span>
-            </div>
-
             <!-- Scrollable Invitation Canvas -->
             <div id="card-scroll-area" class="card-scroll-area">
               <img id="auto-scroll-play" class="styles_playButton is-hidden" src="assets/icons/play-icon.png" alt="play icon" title="Tiếp tục cuộn tự động" />
@@ -97,7 +91,13 @@
                 </button>
                 <div class="toolbar-right">
                   <button type="button" class="toolbar-qr-pill" data-open-qr>Mã QR</button>
-                  <button type="button" id="cinelove-gift-button" class="toolbar-icon-btn" data-open-gift aria-label="Quà mừng"></button>
+                  <button type="button" id="cinelove-map-button" class="toolbar-map-pill" data-open-map aria-label="Bản đồ">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Bản đồ</span>
+                  </button>
                   <button type="button" id="cinelove-like-button" class="toolbar-icon-btn" aria-label="Thả tim">
                     <span id="cinelove-like-count">4</span>
                   </button>
@@ -135,23 +135,13 @@
               </div>
             </div>
 
-            <!-- Modal: Quà mừng -->
-            <div id="modal-gift" class="popup-wrapper" role="dialog" aria-modal="true" aria-label="Tặng quà mừng">
-              <div class="bar-gift-new">
-                <div class="gift-header">
-                  <div class="gift-header-title">Tặng Quà</div>
-                  <img class="gift-header-arrow" src="assets/icons/bottom-arrow.png" alt="arrow" data-close-modal style="cursor:pointer;" />
-                </div>
-                <div class="bar-gift-list">
-                  <ul id="gift-ul" class="gift-ul"></ul>
-                </div>
-                <div class="gift-footer">
-                  <p id="gift-modal-tip" class="give-tip">Hãy để những món quà xinh đẹp này mang niềm vui bất ngờ đến với cô dâu chú rể nha</p>
-                  <div class="give-username">
-                    <input id="gift-sender-input" type="text" maxlength="60" placeholder="Tên của bạn" />
-                    <button id="gift-submit-btn" type="button" class="cinelove-btn">Gửi</button>
-                  </div>
-                </div>
+            <!-- Modal: Bản đồ Google Maps -->
+            <div id="modal-map" class="popup-wrapper" role="dialog" aria-modal="true" aria-label="Bản đồ địa điểm">
+              <div class="bar-mapwin">
+                <button type="button" class="qr-close-btn" data-close-modal aria-label="Đóng">×</button>
+                <h3 class="qr-modal-title">Bản Đồ Chỉ Đường</h3>
+                <p class="qr-modal-sub">Nhấp vào địa điểm bên dưới để mở Google Maps</p>
+                <div id="map-locations-grid" class="map-locations-grid"></div>
               </div>
             </div>
 
@@ -180,17 +170,14 @@
             <span id="rail-wish-count" class="feedLayout_railLabel">3</span>
           </button>
 
-          <button type="button" class="feedLayout_railAction" data-open-gift aria-label="Quà mừng">
+          <button type="button" class="feedLayout_railAction" data-open-map aria-label="Bản đồ">
             <span class="feedLayout_railIcon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 12 20 22 4 22 4 12"/>
-                <rect x="2" y="7" width="20" height="5"/>
-                <line x1="12" y1="22" x2="12" y2="7"/>
-                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
               </svg>
             </span>
-            <span class="feedLayout_railLabel">Quà mừng</span>
+            <span class="feedLayout_railLabel">Bản đồ</span>
           </button>
 
           <button type="button" class="feedLayout_railAction" data-share-link aria-label="Chia sẻ">
