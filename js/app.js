@@ -1,11 +1,8 @@
-import { GIFTS_CATALOG } from "../config.js";
 import {
   fetchSiteConfig,
   fetchWishes,
   addWish,
   submitRsvp,
-  fetchSentGifts,
-  sendGift,
   fetchStats,
   incrementViews,
   incrementLikes
@@ -14,18 +11,15 @@ import {
 const state = {
   config: null,
   wishes: [],
-  sentGifts: [],
   albumPhotos: [],
   lightboxIndex: 0,
   likes: 4,
-  selectedGift: GIFTS_CATALOG[0],
   isPlayingAudio: false,
   isAutoScrolling: true,
   autoScrollRaf: null,
   lastScrollTick: 0,
   submittingRsvp: false,
-  submittingWish: false,
-  submittingGift: false
+  submittingWish: false
 };
 
 // ============================================================================
@@ -48,14 +42,25 @@ function showToast(msg) {
   showToast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-function showGiftCelebration(senderName, gift) {
-  const banner = document.getElementById("gift-celebration-banner");
-  if (!banner) return;
-  banner.querySelector("img").src = gift.thumb || gift.thumb_url;
-  banner.querySelector("span").textContent = `${senderName} đã tặng ${gift.title}`;
-  banner.classList.add("show");
-  clearTimeout(showGiftCelebration._timer);
-  showGiftCelebration._timer = setTimeout(() => banner.classList.remove("show"), 3800);
+function resolveMapUrl(rawUrl, fallbackAddress = "") {
+  const trimmed = String(rawUrl || "").trim();
+  if (trimmed) {
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^(www\.)?(google\.com\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(trimmed)) {
+      return `https://${trimmed}`;
+    }
+  }
+  const addr = String(fallbackAddress || "").trim();
+  if (addr) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
+  }
+  return "";
+}
+
+function renderAddressLink(displayText, mapUrl, fallbackAddress = "") {
+  const href = resolveMapUrl(mapUrl, fallbackAddress || displayText);
+  if (!href) return escHtml(displayText);
+  return `<a class="canvas-map-link" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer" title="Mở Google Maps">${escHtml(displayText)}</a>`;
 }
 
 function formatRelativeTime(iso) {
@@ -180,7 +185,7 @@ function renderInvitationCanvas(cfg) {
       `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:center;line-height:1.5;">${escHtml(cfg.groom.father)}<br/>${escHtml(cfg.groom.mother)}</div>`
     ),
     nodeWrap("FToiG8Jp8_", "top:665.86px;left:16.06px;width:164.77px;z-index:12;", "slide-right", 0,
-      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:9.108px;color:#000;text-align:center;">${escHtml(cfg.groom.address)}</div>`
+      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:9.108px;color:#000;text-align:center;">${renderAddressLink(cfg.groom.address, cfg.groom.mapUrl)}</div>`
     ),
     nodeWrap("r6tMAqeHXe", "top:589.95px;left:228.03px;width:126.6px;z-index:11;", "slide-left", 0,
       `<div class="text-box-component" style="font-family:'Scarlet Bradley.regular',serif;font-size:21.528px;color:#000;text-align:center;">Nhà Gái</div>`
@@ -189,7 +194,7 @@ function renderInvitationCanvas(cfg) {
       `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:center;line-height:1.5;">${escHtml(cfg.bride.father)}<br/>${escHtml(cfg.bride.mother)}</div>`
     ),
     nodeWrap("uBP5vxKsGc", "top:664.39px;left:226.09px;width:180.34px;z-index:13;", "slide-left", 0,
-      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:9.936px;color:#000;text-align:center;">${escHtml(cfg.bride.address)}</div>`
+      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:9.936px;color:#000;text-align:center;">${renderAddressLink(cfg.bride.address, cfg.bride.mapUrl)}</div>`
     ),
     nodeWrap("parents-divider-v", "top:618px;left:204px;width:1px;height:62px;z-index:14;", "slide-up", 0.1,
       `<div style="width:1px;height:100%;background:#333;opacity:0.75;"></div>`
@@ -254,8 +259,15 @@ function renderInvitationCanvas(cfg) {
       `<div class="text-box-component" style="font-family:'Scarlet Bradley.regular',serif;font-size:22.356px;color:var(--primary-burgundy);text-align:center;">${escHtml(inv.venueName)}</div>`
     ),
     nodeWrap("pBdCMjeIXN", "top:1133.70px;left:44.05px;width:332.86px;z-index:21;", "slide-up", 0,
-      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:center;">${escHtml(inv.venueAddress)}</div>`
+      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:center;">${renderAddressLink(inv.venueAddress, inv.mapUrl || cfg.groom.mapUrl)}</div>`
     ),
+    ...(resolveMapUrl(inv.mapUrl || cfg.groom.mapUrl, inv.venueAddress)
+      ? [
+          nodeWrap("ceremony-map-btn", "top:1164px;left:0px;width:414px;z-index:22;", "slide-up", 0.05,
+            `<div style="text-align:center;"><a class="canvas-map-pill" href="${escHtml(resolveMapUrl(inv.mapUrl || cfg.groom.mapUrl, inv.venueAddress))}" target="_blank" rel="noopener noreferrer">📍 Xem bản đồ chỉ đường</a></div>`
+          )
+        ]
+      : []),
 
     // Dual party ribbons
     nodeWrap("GbIqFjPoez", "top:1221.44px;left:0px;width:165.52px;height:29.44px;z-index:26;", "slide-right", 0.2,
@@ -277,7 +289,7 @@ function renderInvitationCanvas(cfg) {
       `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:left;">${escHtml(cfg.groomParty.lunar)}</div>`
     ),
     nodeWrap("qkiY-A63ED", "top:1326.61px;left:21.28px;width:174.46px;z-index:23;", "slide-right", 0,
-      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:left;">${escHtml(cfg.groomParty.venue)}</div>`
+      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:left;">${renderAddressLink(cfg.groomParty.venue, cfg.groom.mapUrl, cfg.groom.address)}</div>`
     ),
 
     nodeWrap("1vZ2mzHSNO", "top:1221.44px;left:248.48px;width:165.52px;height:29.44px;z-index:27;", "slide-left", 0.2,
@@ -299,7 +311,7 @@ function renderInvitationCanvas(cfg) {
       `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:right;">${escHtml(cfg.brideParty.lunar)}</div>`
     ),
     nodeWrap("Cl2wur6TE1", "top:1326.69px;left:217.6px;width:174.46px;z-index:24;", "slide-left", 0,
-      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:right;">${escHtml(cfg.brideParty.venue)}</div>`
+      `<div class="text-box-component" style="font-family:'Quicksand',sans-serif;font-size:12.42px;color:#000;text-align:right;">${renderAddressLink(cfg.brideParty.venue, cfg.bride.mapUrl, cfg.bride.address)}</div>`
     ),
 
     // Section 4: Calendar
@@ -866,7 +878,7 @@ function setupRsvpForm() {
 }
 
 // ============================================================================
-// Modals (Lời chúc, Quà mừng, Mã QR)
+// Modals (Lời chúc, Bản đồ, Mã QR)
 // ============================================================================
 function openModal(id) {
   closeAllModals();
@@ -881,26 +893,67 @@ function closeAllModals() {
   document.querySelectorAll(".popup-wrapper.open").forEach((m) => m.classList.remove("open"));
 }
 
-function renderGiftCatalog() {
-  const ul = document.getElementById("gift-ul");
-  if (!ul) return;
-  ul.innerHTML = GIFTS_CATALOG.map((g, idx) => {
-    const active = idx === 0 ? "active" : "";
-    return `<li class="gift-li ${active}" data-gift-id="${g.id}">
-      <img class="gift-thumb" src="${g.thumb}" alt="${escHtml(g.title)}" loading="lazy" />
-      <div class="title" title="${escHtml(g.title)}">${escHtml(g.title)}</div>
-      <div class="price"><span>${g.price}</span><img src="assets/icons/coin.svg" alt="coin" /></div>
-    </li>`;
-  }).join("");
+function renderMapLocations(cfg) {
+  const grid = document.getElementById("map-locations-grid");
+  if (!grid) return;
 
-  ul.querySelectorAll(".gift-li").forEach((li) => {
-    li.addEventListener("click", () => {
-      ul.querySelectorAll(".gift-li").forEach((x) => x.classList.remove("active"));
-      li.classList.add("active");
-      const found = GIFTS_CATALOG.find((g) => g.id === li.dataset.giftId);
-      if (found) state.selectedGift = found;
+  const inv = cfg.invitation || {};
+  const groom = cfg.groom || {};
+  const bride = cfg.bride || {};
+
+  const ceremonyUrl = resolveMapUrl(inv.mapUrl || groom.mapUrl, inv.venueAddress);
+  const groomUrl = resolveMapUrl(groom.mapUrl, groom.address);
+  const brideUrl = resolveMapUrl(bride.mapUrl, bride.address);
+
+  const locations = [];
+  const sameCeremonyAsGroom =
+    (!inv.mapUrl || inv.mapUrl === groom.mapUrl) &&
+    (inv.venueAddress || "").trim() === (groom.address || "").trim();
+
+  if (sameCeremonyAsGroom) {
+    locations.push({
+      role: "Lễ Thành Hôn & Nhà Trai",
+      venue: inv.venueName || "Tư Gia Nhà Trai",
+      address: inv.venueAddress || groom.address,
+      url: ceremonyUrl || groomUrl
     });
+  } else {
+    locations.push({
+      role: "Địa Điểm Lễ Thành Hôn",
+      venue: inv.venueName || "Địa điểm tổ chức",
+      address: inv.venueAddress,
+      url: ceremonyUrl
+    });
+    locations.push({
+      role: "Nhà Trai",
+      venue: "Tư Gia Nhà Trai",
+      address: groom.address,
+      url: groomUrl
+    });
+  }
+
+  locations.push({
+    role: "Nhà Gái",
+    venue: "Tư Gia Nhà Gái",
+    address: bride.address,
+    url: brideUrl
   });
+
+  grid.innerHTML = locations
+    .filter((loc) => loc.address || loc.url)
+    .map(
+      (loc) => `<div class="map-location-card">
+        <div class="map-location-role">${escHtml(loc.role)}</div>
+        <div class="map-location-venue">${escHtml(loc.venue)}</div>
+        ${loc.address ? `<div class="map-location-addr">${escHtml(loc.address)}</div>` : ""}
+        ${
+          loc.url
+            ? `<a class="map-open-btn" href="${escHtml(loc.url)}" target="_blank" rel="noopener noreferrer">📍 Mở Google Maps</a>`
+            : ""
+        }
+      </div>`
+    )
+    .join("");
 }
 
 function renderQrAccounts(cfg) {
@@ -947,9 +1000,9 @@ function setupModalsAndActions(cfg) {
     });
   });
 
-  // Open Quà mừng
-  document.querySelectorAll("[data-open-gift]").forEach((btn) => {
-    btn.addEventListener("click", () => openModal("modal-gift"));
+  // Open Bản đồ
+  document.querySelectorAll("[data-open-map]").forEach((btn) => {
+    btn.addEventListener("click", () => openModal("modal-map"));
   });
 
   // Open Mã QR
@@ -1014,70 +1067,11 @@ function setupModalsAndActions(cfg) {
     }
   });
 
-  // Submit Gift
-  document.getElementById("gift-submit-btn")?.addEventListener("click", async () => {
-    if (state.submittingGift) return;
-    const nameEl = document.getElementById("gift-sender-input");
-    const btn = document.getElementById("gift-submit-btn");
-    const gift = state.selectedGift || GIFTS_CATALOG[0];
-
-    if (!nameEl.value.trim()) {
-      showToast("Vui lòng nhập tên của bạn");
-      return;
-    }
-
-    state.submittingGift = true;
-    btn.disabled = true;
-    btn.textContent = "Đang gửi...";
-    try {
-      const sent = await sendGift(nameEl.value, gift);
-      state.sentGifts = [sent, ...state.sentGifts];
-      nameEl.value = "";
-      closeAllModals();
-      showGiftCelebration(sent.sender_name, gift);
-    } catch (err) {
-      showToast(err.message || "Không thể gửi quà");
-    } finally {
-      state.submittingGift = false;
-      btn.disabled = false;
-      btn.textContent = "Gửi";
-    }
-  });
-
-  // Desktop right panel tabs
-  const tabWishes = document.getElementById("tab-wishes");
-  const tabPhone = document.getElementById("tab-phone");
-  const bodyWishes = document.getElementById("panel-body-wishes");
-  const bodyPhone = document.getElementById("panel-body-phone");
-  const composerBar = document.getElementById("panel-composer");
-
-  tabWishes?.addEventListener("click", () => {
-    tabWishes.setAttribute("aria-selected", "true");
-    tabPhone.setAttribute("aria-selected", "false");
-    bodyWishes.style.display = "block";
-    composerBar.style.display = "flex";
-    bodyPhone.style.display = "none";
-  });
-
-  tabPhone?.addEventListener("click", () => {
-    tabPhone.setAttribute("aria-selected", "true");
-    tabWishes.setAttribute("aria-selected", "false");
-    bodyWishes.style.display = "none";
-    composerBar.style.display = "none";
-    bodyPhone.style.display = "flex";
-  });
-
   // Phone QR image in desktop panel
   const phoneQrImg = document.getElementById("panel-phone-qr");
   if (phoneQrImg) {
     const encoded = encodeURIComponent(window.location.href);
     phoneQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encoded}`;
-  }
-
-  // Gift tip copy
-  const tipEl = document.getElementById("gift-modal-tip");
-  if (tipEl && cfg.quotes?.giftModalTip) {
-    tipEl.textContent = cfg.quotes.giftModalTip;
   }
 }
 
@@ -1121,7 +1115,7 @@ async function init() {
   startCountdown(cfg.invitation.countdownTargetIso);
   setupAudio(cfg.audioUrl);
   setupAutoScroll();
-  renderGiftCatalog();
+  renderMapLocations(cfg);
   renderQrAccounts(cfg);
   setupModalsAndActions(cfg);
   setupLightbox();
@@ -1132,18 +1126,18 @@ async function init() {
       state.config = updatedCfg;
       hydrateShell(updatedCfg);
       renderInvitationCanvas(updatedCfg);
+      renderMapLocations(updatedCfg);
+      renderQrAccounts(updatedCfg);
       applyCardScale();
     }
   });
 
-  const [wishes, gifts, stats] = await Promise.all([
+  const [wishes, stats] = await Promise.all([
     fetchWishes(),
-    fetchSentGifts(),
     fetchStats()
   ]);
 
   state.wishes = wishes;
-  state.sentGifts = gifts;
   state.likes = stats.likes_count ?? 4;
 
   renderWishes();

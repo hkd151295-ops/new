@@ -4,7 +4,6 @@ import {
   isSupabaseActive,
   fetchSiteConfig,
   fetchWishes,
-  fetchSentGifts,
   fetchStats,
   adminVerify,
   adminGetRsvps,
@@ -38,7 +37,6 @@ let passcode = "";
 let currentConfig = null;
 let rsvps = [];
 let wishes = [];
-let gifts = [];
 let albumDraft = [];
 
 const PLACEHOLDER_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23f3f4f6'/%3E%3Ctext x='50%25' y='52%25' dominant-baseline='middle' text-anchor='middle' fill='%239ca3af' font-size='11' font-family='sans-serif'%3E%E1%BA%A2nh%3C/text%3E%3C/svg%3E";
@@ -85,17 +83,15 @@ function esc(s) {
 }
 
 async function loadAllData() {
-  const [cfg, wishList, giftList, stats, rsvpList] = await Promise.all([
+  const [cfg, wishList, stats, rsvpList] = await Promise.all([
     fetchSiteConfig(),
     fetchWishes(),
-    fetchSentGifts(),
     fetchStats(),
     adminGetRsvps(passcode)
   ]);
 
   currentConfig = cfg;
   wishes = wishList;
-  gifts = giftList;
   rsvps = rsvpList;
 
   const totalGuests = rsvps.filter((r) => r.attending).reduce((sum, r) => sum + (Number(r.guest_count) || 1), 0);
@@ -103,11 +99,9 @@ async function loadAllData() {
   document.getElementById("stat-likes").textContent = String(stats.likes_count ?? 0);
   document.getElementById("stat-rsvp-guests").textContent = String(totalGuests);
   document.getElementById("stat-wishes").textContent = String(wishes.length);
-  document.getElementById("stat-gifts").textContent = String(gifts.length);
 
   renderRsvps();
   renderWishes();
-  renderGifts();
   fillConfigForm(cfg);
   renderPhotosEditor(cfg);
 }
@@ -165,24 +159,6 @@ function renderWishes() {
   });
 }
 
-function renderGifts() {
-  const tbody = document.getElementById("gifts-tbody");
-  if (!gifts.length) {
-    tbody.innerHTML = `<tr><td colspan="4" style="color:#6b7280;text-align:center;">Chưa có quà mừng nào.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = gifts
-    .map(
-      (g) => `<tr>
-      <td><strong>${esc(g.sender_name)}</strong></td>
-      <td style="display:flex;align-items:center;gap:8px;"><img src="${esc(g.thumb_url)}" alt="" width="28" height="28"/> ${esc(g.gift_title)}</td>
-      <td>${esc(g.price)} xu</td>
-      <td>${esc(new Date(g.created_at).toLocaleString("vi-VN"))}</td>
-    </tr>`
-    )
-    .join("");
-}
-
 function fillConfigForm(cfg) {
   document.getElementById("cfg-pageTitle").value = cfg.pageTitle || "";
   document.getElementById("cfg-primaryColor").value = cfg.primaryColor || "#631717";
@@ -191,9 +167,11 @@ function fillConfigForm(cfg) {
   document.getElementById("cfg-groom-father").value = cfg.groom.father || "";
   document.getElementById("cfg-groom-mother").value = cfg.groom.mother || "";
   document.getElementById("cfg-groom-address").value = cfg.groom.address || "";
+  document.getElementById("cfg-groom-mapUrl").value = cfg.groom.mapUrl || "";
   document.getElementById("cfg-bride-father").value = cfg.bride.father || "";
   document.getElementById("cfg-bride-mother").value = cfg.bride.mother || "";
   document.getElementById("cfg-bride-address").value = cfg.bride.address || "";
+  document.getElementById("cfg-bride-mapUrl").value = cfg.bride.mapUrl || "";
 
   document.getElementById("cfg-inv-time").value = cfg.invitation.time || "";
   document.getElementById("cfg-inv-date").value = cfg.invitation.date || "";
@@ -201,6 +179,7 @@ function fillConfigForm(cfg) {
   document.getElementById("cfg-inv-lunar").value = cfg.invitation.lunarDate || "";
   document.getElementById("cfg-inv-venue").value = cfg.invitation.venueName || "";
   document.getElementById("cfg-inv-venueAddr").value = cfg.invitation.venueAddress || "";
+  document.getElementById("cfg-inv-mapUrl").value = cfg.invitation.mapUrl || "";
   document.getElementById("cfg-inv-iso").value = cfg.invitation.countdownTargetIso || "";
 
   document.getElementById("cfg-cal-title").value = cfg.calendar.title || "";
@@ -231,9 +210,11 @@ function readConfigFromForm() {
   cfg.groom.father = document.getElementById("cfg-groom-father").value.trim();
   cfg.groom.mother = document.getElementById("cfg-groom-mother").value.trim();
   cfg.groom.address = document.getElementById("cfg-groom-address").value.trim();
+  cfg.groom.mapUrl = document.getElementById("cfg-groom-mapUrl").value.trim();
   cfg.bride.father = document.getElementById("cfg-bride-father").value.trim();
   cfg.bride.mother = document.getElementById("cfg-bride-mother").value.trim();
   cfg.bride.address = document.getElementById("cfg-bride-address").value.trim();
+  cfg.bride.mapUrl = document.getElementById("cfg-bride-mapUrl").value.trim();
 
   cfg.invitation.time = document.getElementById("cfg-inv-time").value.trim();
   cfg.invitation.date = document.getElementById("cfg-inv-date").value.trim();
@@ -241,6 +222,7 @@ function readConfigFromForm() {
   cfg.invitation.lunarDate = document.getElementById("cfg-inv-lunar").value.trim();
   cfg.invitation.venueName = document.getElementById("cfg-inv-venue").value.trim();
   cfg.invitation.venueAddress = document.getElementById("cfg-inv-venueAddr").value.trim();
+  cfg.invitation.mapUrl = document.getElementById("cfg-inv-mapUrl").value.trim();
   cfg.invitation.countdownTargetIso = document.getElementById("cfg-inv-iso").value.trim();
 
   cfg.hero.partyDate = cfg.invitation.date;
@@ -479,7 +461,7 @@ async function initAdmin() {
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       const target = btn.dataset.tab;
-      ["rsvps", "wishes", "gifts", "customize", "photos", "security"].forEach((t) => {
+      ["rsvps", "wishes", "customize", "photos", "security"].forEach((t) => {
         document.getElementById(`tab-${t}`).style.display = t === target ? "block" : "none";
       });
     });
