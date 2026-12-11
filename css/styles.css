@@ -1069,7 +1069,8 @@ button, a {
   text-align: center;
 }
 
-.toolbar-qr-pill {
+.toolbar-qr-pill,
+.toolbar-map-pill {
   background: rgba(0, 0, 0, 0.32);
   color: #fff;
   border: none;
@@ -1078,6 +1079,10 @@ button, a {
   padding: 0 12px;
   font-size: 12px;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 @keyframes bounceGift {
@@ -1716,3 +1721,104 @@ button, a {
 
 .lightbox-prev { left: 16px; }
 .lightbox-next { right: 16px; }
+
+/* ============================================================================
+   Google Maps Address Links & Map Modal
+   ============================================================================ */
+.canvas-map-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(99, 23, 23, 0.55);
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.canvas-map-link:hover {
+  color: var(--primary-burgundy);
+  opacity: 0.85;
+}
+
+.canvas-map-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary-burgundy);
+  color: #fff;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(99, 23, 23, 0.25);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.canvas-map-pill:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.bar-mapwin {
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 20px 18px 24px;
+  background: #fff;
+  border-radius: 14px 14px 0 0;
+  position: relative;
+}
+
+.map-locations-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.map-location-card {
+  border: 1px solid #ececef;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-location-role {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-burgundy);
+}
+
+.map-location-venue {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.map-location-addr {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.45;
+}
+
+.map-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--primary-burgundy);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s ease;
+}
+
+.map-open-btn:hover {
+  filter: brightness(1.1);
+}
